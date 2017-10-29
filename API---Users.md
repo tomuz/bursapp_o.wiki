@@ -1,7 +1,3 @@
-### **BASE**
-`"/ping"  method 'GET'`
-**Response :**
-> pong :)
 
 ### **CREAR USUARIO**
 `"/user"   method: 'POST' '{"name":"tomas","lastname":"buchaillot","username":"connor04","password":"password","email":"tombuchaillot@aasd.com"}'`
