@@ -54,6 +54,8 @@
 `"/user/associateAccount" method: 'POST'`
 `-d '{"username":"h_account001","password":"123", “token”:”32E81EF2-2464-4568-A460-7E6AE04F3F07”}' (Higyrus)`
 
+Associated Accounts : [Link](https://github.com/tomuz/bursapp/blob/develop/grails-app/conf/ApiCallsJsonConfig.groovy#L32)
+
 **Response: 200 - 500**
 > {
 >     "message": "Cuenta asociada.",
