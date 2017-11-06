@@ -34,7 +34,7 @@ Operation Types: [Link](https://github.com/tomuz/bursapp/blob/develop/grails-app
 
 ### ***CREAR OPERACION DE RESCATE TOTAL***
 `"/operations" mthod: POST `
-`'{"token":"309A580B-C5CB-4331-9B72-E177DA5EA8BC","fund_id":1,"bank_account_id":1112,"amount":1500.10,"type":"RESCATE", **"rescue_all":true**}'`
+`'{"token":"309A580B-C5CB-4331-9B72-E177DA5EA8BC","fund_id":1,"bank_account_id":1112,"amount":1500.10,"type":"RESCATE", "rescue_all":true}'`
 
 bank_account_id = numero de la cuenta bancaria con la que se quiere hacer la transaccion (las cuentas que estan dentro de las cuentas Higyrus).
 
