@@ -9,6 +9,16 @@
 > status : 201 o 500
 > message  = "El usuario fue creado" o "Hubo un problema"
 
+### **CREAR OPERADOR**
+`"/operator"   method: 'POST' '{"name":"tomas","lastname":"buchaillot","username":"connor04","password":"password","email":"tombuchaillot@aasd.com"}'`
+
+**_Requeridos : username, password, email_**
+**_Min_length de estos campos: 6 chars_**
+
+**Response :**
+> status : 201 o 500
+> message  = "El usuario fue creado" o "Hubo un problema"
+
 
 ### ***GET USER***
 `"/user/$userData"    method:'GET'`
@@ -24,7 +34,8 @@ _**userData puede ser = id, email o username.**_
 >         "lastname": "buchaillot",
 >         "name": "tomas",
 >         "password": "password",
->         "username": "tomas"
+>         "username": "tomas",
+> .       "type": "NORMAL"
 >     }
 > }
 
