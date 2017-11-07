@@ -78,9 +78,6 @@ bank_account_id = numero de la cuenta bancaria con la que se quiere hacer la tra
 
 bank_account_id = numero de la cuenta bancaria con la que se quiere hacer la transaccion (las cuentas que estan dentro de las cuentas Higyrus).
 
-**EL FORMATO DE LAS FECHAS ES yyyy-MM-dd HH:mm:ss**
-
-
 ** OPERATIONS RESPONSE **
 {
     "message": "Se obtuvieron las operaciones correctamente.",
@@ -122,3 +119,58 @@ bank_account_id = numero de la cuenta bancaria con la que se quiere hacer la tra
 
 
 
+### ***CREAR STATUSES CUSTOM***
+`"/operations/status" mthod: POST `
+`'{"token":"309A580B-C5CB-4331-9B72-E177DA5EA8BC","bank_account_id":1112, "status": "PENDING_DOCUMENTATION"}'`
+**EL TOKEN TIENE QUE SER DE USUARIO TIPO OPERATOR**
+
+**Response :  200 - 400 - 404 - 500**
+> {
+>     "message": "Se creo el estado correctamente.",
+>     "status": 200
+> }
+
+### ***OBTENER STATUSES CUSTOM***
+`"/operations/getStatuses" mthod: POST `
+`'{"token":"309A580B-C5CB-4331-9B72-E177DA5EA8BC","bank_account_id":1112}'`
+**EL TOKEN TIENE QUE SER DE USUARIO TIPO OPERATOR**
+
+**Response :  200 - 400 - 404 - 500**
+
+> {
+>     "message": "Se obtuvieron los status correctamente.",
+>     "status": 200,
+>     "statuses": [
+>         "PENDING",
+>         "CANCELLED",
+>         "APPROVED",
+>         "PENDING_DOCUMENTATION",
+>         "PENDING_DOCUMENTATION_2"
+>     ]
+> }
+
+
+
+### ***CAMBIAR ESTADO A UNA OPERACION***
+`"/operations/changeStatus" mthod: POST `
+`'{"token":"309A580B-C5CB-4331-9B72-E177DA5EA8BC","operation_id":8, "status":"APPROVED"}'`
+**EL TOKEN TIENE QUE SER DE USUARIO TIPO OPERATOR**
+
+**Response :  200 - 400 - 404 - 500**
+> {
+>     "message": "Se modifico el estado de la operacion correctamente.",
+>     "operation": {
+>         "amount": 1123.0,
+>         "bankAccountId": 1112,
+>         "class": "bursapp.Operation",
+>         "fundId": 1,
+>         "id": 8,
+>         "insertDate": "2017-11-06T00:52:40Z",
+>         "lastUpdate": "2017-11-07T04:06:13Z",
+>         "operatorId": 13,
+>         "status": "APPROVED",
+>         "type": "SUSCRIPCION",
+>         "userId": 13
+>     },
+>     "status": 200
+> }
