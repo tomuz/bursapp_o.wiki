@@ -53,26 +53,6 @@ Operation Types: [Link](https://github.com/tomuz/bursapp/blob/develop/grails-app
 bank_account_id = numero de la cuenta bancaria con la que se quiere hacer la transaccion (las cuentas que estan dentro de las cuentas Higyrus).
 
 Operation Status: [Link](https://github.com/tomuz/bursapp/blob/develop/grails-app/utils/bursapp/operations/OperationsStatus.groovy#L7)
-**Response :  200 - 400 - 500**
-> {
->     "message": "Se obtuvieron las operaciones correctamente.",
->     "operations": [
->         {
->             "accountId": 1112,
->             "amount": 1500.1,
->             "class": "bursapp.Operation",
->             "fundId": 1,
->             "id": 2,
->             "insertDate": "2017-11-05T22:52:56Z",
->             "lastUpdate": "2017-11-05T22:52:56Z",
->             "operatorId": 0,
->             "status": "SUCCESS",
->             "type": "RESCATE",
->             "userId": 12
->         }
->     ],
->     "status": 200
-> }
 
 ### ***OBTENER TODAS LAS OPERACIONES PENDIENTES***
 `"/operations/pending" mthod: POST `
@@ -83,40 +63,6 @@ bank_account_id = numero de la cuenta bancaria con la que se quiere hacer la tra
 Operation Status: [Link](https://github.com/tomuz/bursapp/blob/develop/grails-app/utils/bursapp/operations/OperationsStatus.groovy#L7)
 
 **SOLO SON OPERACIONES PENDING y APPROVED_PENDING_EJECUTION**
-**Response :  200 - 400 - 500**
-> {
->     "message": "Se obtuvieron las operaciones correctamente.",
->     "operations": [
->         {
->             "accountId": 1112,
->             "amount": 1123.0,
->             "class": "bursapp.Operation",
->             "fundId": 1,
->             "id": 5,
->             "insertDate": "2017-11-05T23:28:25Z",
->             "lastUpdate": "2017-11-05T23:28:25Z",
->             "operatorId": 0,
->             "status": "APPROVED_PENDING_EJECUTION",
->             "type": "SUSCRIPCION",
->             "userId": 12
->         },
->         {
->             "accountId": 1112,
->             "amount": 1500.1,
->             "class": "bursapp.Operation",
->             "fundId": 1,
->             "id": 4,
->             "insertDate": "2017-11-01T23:28:16Z",
->             "lastUpdate": "2017-11-05T23:28:16Z",
->             "operatorId": 0,
->             "status": "PENDING",
->             "type": "SUSCRIPCION",
->             "userId": 12
->         }
->     ],
->     "status": 200
-> }
-
 
 ### ***OBTENER TODAS LAS OPERACIONES POR FECHA***
 `"/operations/pending" mthod: POST `
@@ -125,38 +71,54 @@ Operation Status: [Link](https://github.com/tomuz/bursapp/blob/develop/grails-ap
 bank_account_id = numero de la cuenta bancaria con la que se quiere hacer la transaccion (las cuentas que estan dentro de las cuentas Higyrus).
 
 **EL FORMATO DE LAS FECHAS ES yyyy-MM-dd HH:mm:ss**
-**Response :  200 - 400 - 500**
-> {
->     "message": "Se obtuvieron las operaciones correctamente.",
->     "operations": [
->         {
->             "accountId": 1112,
->             "amount": 1123.0,
->             "class": "bursapp.Operation",
->             "fundId": 1,
->             "id": 5,
->             "insertDate": "2017-11-05T23:28:25Z",
->             "lastUpdate": "2017-11-05T23:28:25Z",
->             "operatorId": 0,
->             "status": "APPROVED_PENDING_EJECUTION",
->             "type": "SUSCRIPCION",
->             "userId": 12
->         },
->         {
->             "accountId": 1112,
->             "amount": 1500.1,
->             "class": "bursapp.Operation",
->             "fundId": 1,
->             "id": 4,
->             "insertDate": "2017-11-01T23:28:16Z",
->             "lastUpdate": "2017-11-05T23:28:16Z",
->             "operatorId": 0,
->             "status": "PENDING",
->             "type": "SUSCRIPCION",
->             "userId": 12
->         }
->     ],
->     "status": 200
-> }
+
+### ***OBTENER TODAS LAS OPERACIONES DE LOS ULTIMOS 30 DIAS***
+`"/operations/last" mthod: POST `
+`'{"token":"309A580B-C5CB-4331-9B72-E177DA5EA8BC","bank_account_id":1112}'`
+
+bank_account_id = numero de la cuenta bancaria con la que se quiere hacer la transaccion (las cuentas que estan dentro de las cuentas Higyrus).
+
+**EL FORMATO DE LAS FECHAS ES yyyy-MM-dd HH:mm:ss**
+
+
+** OPERATIONS RESPONSE **
+{
+    "message": "Se obtuvieron las operaciones correctamente.",
+    "operations": [
+        {
+            "amount": 1500.1,
+            "amountDetail": "D",
+            "bankAccountId": 1112,
+            "fundId": 1,
+            "fundName": "CAFCI 1542",
+            "id": 11,
+            "insertDate": "2017-11-07T03:57:19Z",
+            "lastUpdate": "2017-11-07T03:57:19Z",
+            "operationTitle": "Liquidacion de Rescate",
+            "operatorId": 0,
+            "status": "PENDING",
+            "type": "RESCATE",
+            "userId": 12
+        },
+        {
+            "amount": 10000.1,
+            "amountDetail": "D",
+            "bankAccountId": 1112,
+            "fundId": 1,
+            "fundName": "CAFCI 1542",
+            "id": 9,
+            "insertDate": "2017-11-07T03:42:23Z",
+            "lastUpdate": "2017-11-07T03:42:23Z",
+            "operationTitle": "Liquidacion de Rescate",
+            "operatorId": 0,
+            "status": "PENDING",
+            "type": "RESCATE",
+            "userId": 12
+        }
+    ],
+    "status": 200
+}
+
+
 
 
