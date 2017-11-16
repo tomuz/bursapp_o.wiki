@@ -1,6 +1,6 @@
-### ***OBTENER CUENTAS ASOCIADAS***
+### ***OBTENER MENSAJES***
 `"/messages" mthod: POST `
-`'{"token":"309A580B-C5CB-4331-9B72-E177DA5EA8BC","bank_account_id":1112'`
+`'{"token":"309A580B-C5CB-4331-9B72-E177DA5EA8BC","bank_account_id":1112'}`
 
 **Response :  200 - 400 - 500**
 > {
